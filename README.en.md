@@ -11,7 +11,7 @@ The law of Guatemala as a git history: one file per article, one commit per vers
 
 Part of [lexifina/global-law](https://github.com/lexifina/global-law), one git history for every country's law: this is Guatemala's national law, which global-law reads at `guatemala/national/acts/`.
 
-**What is in it now:** the Constitution; 7 codes, among them the Penal, Civil, Criminal Procedure, Civil and Commercial Procedure, Labour and Commercial Codes; 15 decrees of the Congress and 1 decree-laws; 11 acuerdos (governmental, ministerial and other); and 1 resolutions and other acts, mostly from FAOLEX. See [`STRUCTURE.md`](STRUCTURE.md).
+**What is in it now:** the Constitution; 7 codes, among them the Penal, Civil, Criminal Procedure, Civil and Commercial Procedure, Labour and Commercial Codes; 16 decrees of the Congress and 1 decree-laws; 28 acuerdos (governmental, ministerial and other); and 1 resolutions and other acts, mostly from FAOLEX. See [`STRUCTURE.md`](STRUCTURE.md).
 
 Each act is a folder with one file per article: the Constitution is `constitucion/` and the codes are in `codigos/` (`codigos/codigo-de-trabajo/art-130.md` is Article 130 of the Código de Trabajo, Decreto 1441, on paid annual leave). Transitional and final provisions are the `disp-`, `trans-` and `fin-` files, and the Constitution's headings are its `tit-` files. [`data/paths.json`](data/paths.json) maps each act id to its folder.
 
