@@ -1,13 +1,14 @@
 {
-"layout": "<kind>/<year>/<number>",
+"layout": "codigos/<código>, <tipo>/<año>/<número>-<objeto> (STRUCTURE.md)",
 "since": "2026-11-10",
 "note": "Act folders before the layout move were named by the act id (slug); paths maps each id to its folder. Ids not placed by the rule keep their folder.",
 "paths": {
-"codigo-civil": "code/codigo-civil",
-"codigo-de-comercio": "code/codigo-de-comercio",
-"codigo-de-trabajo": "code/codigo-de-trabajo",
-"codigo-penal": "code/codigo-penal",
-"codigo-procesal-penal": "code/codigo-procesal-penal",
-"constitucion": "constitution/constitucion"
+"codigo-civil": "codigos/codigo-civil",
+"codigo-de-comercio": "codigos/codigo-de-comercio",
+"codigo-de-trabajo": "codigos/codigo-de-trabajo",
+"codigo-penal": "codigos/codigo-penal",
+"codigo-procesal-penal": "codigos/codigo-procesal-penal",
+"constitucion": "constitucion",
+"codigo-procesal-civil-y-mercantil": "codigos/codigo-procesal-civil-y-mercantil"
 }
 }

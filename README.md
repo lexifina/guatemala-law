@@ -11,9 +11,9 @@ El derecho de Guatemala como historia de git: un archivo por artículo, un commi
 
 Forma parte de [lexifina/global-law](https://github.com/lexifina/global-law), una única historia de git para el derecho de todos los países: este es el derecho nacional de Guatemala, que global-law lee en `guatemala/national/acts/`.
 
-**Qué contiene ahora:** la Constitución y cinco códigos (el Código Penal, el Código Civil, el Código de Comercio, el Código de Trabajo y el Código Procesal Penal), 5024 disposiciones en total, cada norma en una versión. [`data/versions.json`](data/versions.json) indica la fuente de cada norma y el sha256 del archivo del que se leyó; el `README.md` propio de cada norma enumera sus disposiciones.
+**Qué contiene ahora:** la Constitución; 7 códigos, entre ellos el Penal, el Civil, el Procesal Penal, el Procesal Civil y Mercantil, el de Trabajo y el de Comercio; 12 decretos del Congreso y 0 decretos-ley; 7 acuerdos (gubernativos, ministeriales y otros); y 1 resoluciones y otros actos, la mayoría de FAOLEX. Véase [`STRUCTURE.md`](STRUCTURE.md).
 
-Cada norma es una carpeta con un archivo por artículo: la Constitución está en `constitution/constitucion/` y los códigos en `code/` (`code/codigo-de-trabajo/art-130.md` es el Artículo 130 del Código de Trabajo, Decreto 1441, sobre las vacaciones anuales remuneradas). Las disposiciones transitorias y finales son los archivos `disp-`, `trans-` y `fin-`, y los encabezados de la Constitución son sus archivos `tit-`. [`data/paths.json`](data/paths.json) relaciona el identificador de cada norma con su carpeta.
+Cada norma es una carpeta con un archivo por artículo: la Constitución está en `constitucion/` y los códigos en `codigos/` (`codigos/codigo-de-trabajo/art-130.md` es el Artículo 130 del Código de Trabajo, Decreto 1441, sobre las vacaciones anuales remuneradas). Las disposiciones transitorias y finales son los archivos `disp-`, `trans-` y `fin-`, y los encabezados de la Constitución son sus archivos `tit-`. [`data/paths.json`](data/paths.json) relaciona el identificador de cada norma con su carpeta.
 
 El texto está en español, el idioma oficial, tal como lo publica cada edición. Este registro no incluye una traducción al inglés.
 
@@ -21,12 +21,12 @@ El texto está en español, el idioma oficial, tal como lo publica cada edición
 
 | Pregunta | Comando |
 | --- | --- |
-| Todos los cambios del Artículo 130 del Código de Trabajo | `git log -p --word-diff --follow -- code/codigo-de-trabajo/art-130.md` |
-| ¿Qué norma escribió cada línea del Artículo 130? | `git blame code/codigo-de-trabajo/art-130.md` |
-| Todas las versiones del Código de Trabajo, con el día de cada una | `git log --diff-filter=r --format="%h %(trailers:key=In-force,valueonly,separator=) %an" -- code/codigo-de-trabajo codigo-de-trabajo ":^*/README.md"` |
-| El Artículo 130 tal como consta en el registro al 1 de enero de 2020 | `python tools/on.py 2020-01-01 code/codigo-de-trabajo art-130` |
+| Todos los cambios del Artículo 130 del Código de Trabajo | `git log -p --word-diff --follow -- codigos/codigo-de-trabajo/art-130.md` |
+| ¿Qué norma escribió cada línea del Artículo 130? | `git blame codigos/codigo-de-trabajo/art-130.md` |
+| Todas las versiones del Código de Trabajo, con el día de cada una | `git log --diff-filter=r --format="%h %(trailers:key=In-force,valueonly,separator=) %an" -- codigos/codigo-de-trabajo code/codigo-de-trabajo codigo-de-trabajo ":^*/README.md"` |
+| El Artículo 130 tal como consta en el registro al 1 de enero de 2020 | `python tools/on.py 2020-01-01 codigos/codigo-de-trabajo art-130` |
 
-El 2026-11-10 las normas pasaron a sus carpetas actuales: `--follow` y el nombre anterior de la carpeta (`codigo-de-trabajo`) alcanzan la historia anterior al traslado, y `--diff-filter=r` deja fuera el propio traslado.
+El 2026-11-10 y el 2026-11-27 (de `code/` a `codigos/` y de `constitution/constitucion/` a `constitucion/`) las normas pasaron a sus carpetas actuales: `--follow` y el nombre anterior de la carpeta (`codigo-de-trabajo`) alcanzan la historia anterior al traslado, y `--diff-filter=r` deja fuera el propio traslado.
 
 **Fuera de git**, también alojamos este registro de forma pública y gratuita:
 
@@ -42,7 +42,7 @@ Ambos asistentes leen el registro a través del conector gratuito Global law (MC
 ```sh
 git clone --depth 1 https://github.com/lexifina/global-law && cd global-law
 python3 tools/countries.py add guatemala/national/acts
-python3 tools/law.py show 2026-01-01 guatemala/national/acts/code/codigo-de-trabajo/art-130.md
+python3 tools/law.py show 2026-01-01 guatemala/national/acts/codigos/codigo-de-trabajo/art-130.md
 ```
 
 Abierto en Claude Code, Cursor, VS Code o Codex, el clon también inicia un servidor MCP local con las mismas herramientas ([MCP.md](https://github.com/lexifina/global-law/blob/main/MCP.md)).
@@ -62,7 +62,7 @@ Cada versión se atribuye a una entidad editora como "versión más antigua disp
 - `tools/check_repo.py` vuelve a leer desde git cada versión el día en que entró en vigor y el día anterior, y la compara con el corpus: 6 versiones de 6 normas, 0 discrepancias.
 - Una segunda compilación a partir del mismo corpus dio hashes idénticos para los 6 commits de normas y las 6 etiquetas; el sha256 del corpus y los hashes del compilador están en [`REPRODUCE.md`](REPRODUCE.md), junto con cada decisión tomada a mano.
 - Cerca de la mitad de las líneas del PDF de la Constitución usan una fuente tipográfica sin mapa Unicode; se decodificaron con una tabla fija de glifos (no con OCR), y cada palabra se cotejó con las líneas del PDF codificadas normalmente.
-- Los trailers de todos los commits se analizan sin errores; no hay commits de fusión (merge), ni fechas de commit que retrocedan, ni ninguna posterior a la compilación.
+- Los trailers de todos los commits se analizan sin errores; no hay commits de fusión (merge), ni ninguna fecha posterior a la compilación (los textos anteriores añadidos después llevan su propia fecha de vigencia, anterior a la del commit que los precede).
 - [vulnerabilities/](vulnerabilities/): posibles errores de redacción en este derecho, hallados por los detectores de global-law y revisados a mano. Aún no se ha ejecutado.
 
 ## Qué no muestra
@@ -70,7 +70,7 @@ Cada versión se atribuye a una entidad editora como "versión más antigua disp
 - **Las reformas posteriores a cada edición.** El Código Penal es una compilación de alrededor de 2008; el Código Procesal Penal llega hasta el Decreto 6-2013 (no se aplica, por ejemplo, el Decreto 10-2019), el Código de Trabajo hasta el Decreto 7-2017, el Código de Comercio hasta el Decreto 20-2018, y el Código Civil hasta una fecha no indicada.
 - **Los textos anteriores y qué decreto hizo cada cambio.** Ninguna fuente da versiones anteriores, por lo que `git blame` indica la entidad editora, no el decreto de reforma; la Constitución incluye las reformas de 1993, pero se omiten sus notas al pie que las mencionan.
 - **El material de los editores.** Se omiten las notas al pie de reforma y las notas, los encabezados de libros, títulos y capítulos de los códigos, los considerandos y las firmas; el Código de Comercio conserva entre llaves las notas de reforma de su fuente, y los artículos derogados del Código Procesal Penal dicen "Derogado.".
-- **El resto del derecho de Guatemala.** No están aquí los demás decretos del Congreso, los reglamentos ni las resoluciones judiciales.
+- **El resto del derecho de Guatemala.** Los servidores del Congreso, del Diario de Centro América y del Organismo Judicial no responden desde aquí sin un desafío, por lo que faltan los decretos que no están en FAOLEX, los actos cuya única copia es una imagen escaneada sin capa de texto, los que no tienen un día de publicación fiable y las resoluciones judiciales.
 
 ## Fuentes
 
@@ -82,10 +82,12 @@ Cada versión se atribuye a una entidad editora como "versión más antigua disp
 | [Ministerio de Economía](https://portal.mineco.gob.gt/sites/default/files/Mineco/ley_-_codigo_de_comercio_decreto_2-70_-_02-11-1970.pdf) | Código de Comercio (Decreto 2-70), con sus reformas | no | Reformas hasta el Decreto 20-2018 |
 | [Oficina Nacional de Servicio Civil](https://www.amsclae.gob.gt/wp-content/uploads/2026/08/10.-DECRETO-1441-CODIGO-DE-TRABAJO.pdf) | Código de Trabajo (Decreto 1441), con sus reformas incorporadas | no | Reformas hasta el Decreto 7-2017; la edición del sitio web de la AMSCLAE |
 | [CENADOJ, Organismo Judicial](https://portal.pnc.edu.gt/wp-content/uploads/2024/02/CODIGO-PROCESAL-PENAL.pdf) | Código Procesal Penal (Decreto 51-92), con sus reformas | no | Actualizado al 30 de abril de 2014; la edición del sitio web de la Academia de la Policía Nacional Civil, leída de una copia de Internet Archive del 3 de junio de 2024 |
+| [FAOLEX](https://faolex.fao.org) (FAO) | Base de datos legislativa: decretos, decretos-ley, acuerdos y resoluciones, la mayoría copias del Diario de Centro América | no | Copia secundaria |
+| [WIPO Lex](https://www.wipo.int/wipolex) (OMPI) | Base de datos legislativa: Código Procesal Civil y Mercantil (Decreto-Ley 107) y leyes de propiedad intelectual | no | Copia secundaria |
 
 ## Licencia
 
-Véase [`LICENSE`](LICENSE). Las fuentes no indican ninguna licencia; los textos se reproducen como textos jurídicos oficiales, con atribución a las entidades que los publicaron (la edición del CENADOJ dice "Derechos reservados: Organismo Judicial de Guatemala", y de ella solo se reproduce el texto de la ley). La organización, las tablas, los mensajes de commit y las herramientas de Lexifina pueden reutilizarse conforme a CC BY 4.0.
+Véase [`LICENSE`](LICENSE). Las fuentes no indican ninguna licencia; los textos se reproducen como textos jurídicos oficiales, con atribución a las entidades que los publicaron (la edición del CENADOJ dice "Derechos reservados: Organismo Judicial de Guatemala", y de ella solo se reproduce el texto de la ley). La organización, las tablas, los mensajes de commit y las herramientas de Lexifina se dedican al dominio público (CC0 1.0).
 
 Ningún modelo de IA escribió, tradujo ni corrigió texto normativo, y ninguno se ejecuta cuando se construye la historia; los scripts los escribió Claude Code con Claude Opus 5.5 (véase [`REPRODUCE.md`](REPRODUCE.md)).
 

@@ -1,0 +1,29 @@
+{
+  "corpus": "gt/national/acts",
+  "name": "Guatemala: la Constitución, los códigos, los decretos y los acuerdos nacionales, un commit por versión en vigor",
+  "label": "Guatemala",
+  "language": "es",
+  "dates": {
+    "commit": "in-force",
+    "other_trailers": [
+      "Published",
+      "In-force-basis",
+      "Source",
+      "Source-status",
+      "Kind"
+    ],
+    "time": "12:00 America/Guatemala (UTC-6)"
+  },
+  "in_force_trailer": "In-force",
+  "has_future_branch": false,
+  "author": "the act that made the change (an address at dca.invalid) or the publishing body; committer Lexifina",
+  "citation": {
+    "file": "((?:codigos/[^/]+)|(?:(?:decretos|decretos-ley|acuerdos-gubernativos|acuerdos-ministeriales|acuerdos-legislativos|acuerdos|resoluciones|otros)/[0-9]{4}/[^/]+)|constitucion)/(?:articulos-[0-9-]+/)?art-0*([0-9]+[a-z-]*)\\.md",
+    "cites": "(^|[^0-9])(art[íi]culo|art\\.) ?{n}\\b"
+  },
+  "sources": [
+    "https://cc.gob.gt",
+    "https://faolex.fao.org",
+    "https://www.wipo.int/wipolex"
+  ]
+}

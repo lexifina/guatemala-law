@@ -94,3 +94,15 @@ Model use at data-build time:
 - Claude Code wrote the deterministic extraction code; no model wrote or altered any legal text.
 - none
 - none
+
+## Codes, decrees and acuerdos from secondary copies (runner, from 2026-11-27)
+
+Built by `scripts/guatemala-law/runner` (gt_fetch.py, gt_parse.py, gt_build.py, gt_docs.py). congreso.gob.gt
+(Incapsula challenge), dca.gob.gt (Cloudflare challenge) and oj.gob.gt (WAF 403, now not answering) are not
+requested. Sources: WIPO Lex (the Código Procesal Civil y Mercantil and the other Guatemalan texts it lists) and
+FAOLEX (every Guatemalan record listed in its public sitemaps whose type is Legislation or Regulation, PDF with a text
+layer). Each PDF's own text layer is split at "Artículo N" lines taken in sequence; no OCR. Publication day: the FAOLEX
+record's serial imprint (Diario de Centro América), else a publication note or Diario de Centro América page header
+in the PDF itself. Dates: see STRUCTURE.md. One pure-rename commit moved `code/` to `codigos/` and
+`constitution/constitucion/` to `constitucion/`. A version older than the one a folder already holds is held, because
+the history is never rewritten.
