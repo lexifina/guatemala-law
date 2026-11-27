@@ -11,7 +11,7 @@ El derecho de Guatemala como historia de git: un archivo por artículo, un commi
 
 Forma parte de [lexifina/global-law](https://github.com/lexifina/global-law), una única historia de git para el derecho de todos los países: este es el derecho nacional de Guatemala, que global-law lee en `guatemala/national/acts/`.
 
-**Qué contiene ahora:** la Constitución; 7 códigos, entre ellos el Penal, el Civil, el Procesal Penal, el Procesal Civil y Mercantil, el de Trabajo y el de Comercio; 16 decretos del Congreso y 1 decretos-ley; 28 acuerdos (gubernativos, ministeriales y otros); y 1 resoluciones y otros actos, la mayoría de FAOLEX. Véase [`STRUCTURE.md`](STRUCTURE.md).
+**Qué contiene ahora:** la Constitución; 7 códigos, entre ellos el Penal, el Civil, el Procesal Penal, el Procesal Civil y Mercantil, el de Trabajo y el de Comercio; 27 decretos del Congreso y 2 decretos-ley; 48 acuerdos (gubernativos, ministeriales y otros); y 1 resoluciones y otros actos, la mayoría de FAOLEX. Véase [`STRUCTURE.md`](STRUCTURE.md).
 
 Cada norma es una carpeta con un archivo por artículo: la Constitución está en `constitucion/` y los códigos en `codigos/` (`codigos/codigo-de-trabajo/art-130.md` es el Artículo 130 del Código de Trabajo, Decreto 1441, sobre las vacaciones anuales remuneradas). Las disposiciones transitorias y finales son los archivos `disp-`, `trans-` y `fin-`, y los encabezados de la Constitución son sus archivos `tit-`. [`data/paths.json`](data/paths.json) relaciona el identificador de cada norma con su carpeta.
 
