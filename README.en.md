@@ -89,7 +89,7 @@ Each version is credited to a publisher as the "oldest version available": the C
 
 See [`LICENSE`](LICENSE). The sources state no licence; the texts are reproduced as official legal texts, with attribution to the bodies that published them (the CENADOJ edition reads "Derechos reservados: Organismo Judicial de Guatemala", and only its text of the law is reproduced). Lexifina's arrangement, tables, commit messages and tools are dedicated to the public domain (CC0 1.0).
 
-No AI model wrote, translated or corrected legal text, and none runs when the history is built; the scripts were written by Claude Code running Claude Opus 5.5 (see [`REPRODUCE.md`](REPRODUCE.md)).
+No AI model wrote, translated or corrected legal text, and none runs when the history is built; the scripts were written by an AI model (see [`REPRODUCE.md`](REPRODUCE.md)).
 
 ## Visualisations
 

@@ -89,7 +89,7 @@ Cada versión se atribuye a una entidad editora como "versión más antigua disp
 
 Véase [`LICENSE`](LICENSE). Las fuentes no indican ninguna licencia; los textos se reproducen como textos jurídicos oficiales, con atribución a las entidades que los publicaron (la edición del CENADOJ dice "Derechos reservados: Organismo Judicial de Guatemala", y de ella solo se reproduce el texto de la ley). La organización, las tablas, los mensajes de commit y las herramientas de Lexifina se dedican al dominio público (CC0 1.0).
 
-Ningún modelo de IA escribió, tradujo ni corrigió texto normativo, y ninguno se ejecuta cuando se construye la historia; los scripts los escribió Claude Code con Claude Opus 5.5 (véase [`REPRODUCE.md`](REPRODUCE.md)).
+Ningún modelo de IA escribió, tradujo ni corrigió texto normativo, y ninguno se ejecuta cuando se construye la historia; los scripts los escribió an AI model con an AI model (véase [`REPRODUCE.md`](REPRODUCE.md)).
 
 Esta es una traducción de la versión inglesa ([README.en.md](README.en.md)); si difieren, prevalece la versión inglesa.
 
